@@ -1,0 +1,43 @@
+[
+  {
+    "code": "master.php.admin.AuthManager auth \u003d new master.php.admin.AuthManager(%1$s.this, %2$s);\n\nauth.login(%3$s,%4$s, new master.php.admin.AuthCallback() {\n\t\t@Override\n\t\tpublic void onSuccess(final Map\u003cString, String\u003e userData) {\n\t\t\t\t%1$s.this.runOnUiThread(new Runnable() {\n\t\t\t\t\t\t@Override\n\t\t\t\t\t\tpublic void run() {\n\t\t\t\t\t\t\t\t//SketchwareUtil.showMessage(MainActivity.this, userData.toString());\n%5$s\n\t\t\t\t\t\t}\n\t\t\t\t});\n\t\t}\n\t\n\t\t@Override\n\t\tpublic void onError(String errorMessage) {\n\t\t\t\t%1$s.this.runOnUiThread(new Runnable() {\n\t\t\t\t\t\t@Override\n\t\t\t\t\t\tpublic void run() {\n\t\t\t\t\t\t\t\t%6$s\n\t\t\t\t\t\t}\n\t\t\t\t});\n\t\t}\n});",
+    "imports": "",
+    "color": "#03A9F4",
+    "name": "php my admin finam",
+    "typeName": "",
+    "palette": "9",
+    "type": "e",
+    "spec": "php login %m.activity  url %s  user %s  pass %s ",
+    "spec2": "login failed"
+  },
+  {
+    "code": "userData.containsKey(%1$s) ? userData.get(%1$s).toString() : \"Unknown\"",
+    "imports": "",
+    "color": "#03A9F4",
+    "name": "opoiii",
+    "typeName": "",
+    "palette": "9",
+    "type": "s",
+    "spec": "user map key %s "
+  },
+  {
+    "code": "\"📋 Subscription Info:\\n\"\n    + \"✅ Status: \" + (userData.containsKey(\"Status\") ? userData.get(\"Status\").toString() : \"❌ Unknown\") + \"\\n\"\n    + \"🙍‍♂️ Username: \" + (userData.containsKey(\"Username\") ? userData.get(\"Username\").toString() : \"N/A\") + \"\\n\"\n    + \"🛍️ Seller: \" + (userData.containsKey(\"Vendedor\") ? userData.get(\"Vendedor\").toString() : \"Unknown\") + \"\\n\"\n    + \"🗓️ Registration Date: \" + (userData.containsKey(\"RegisterDate\") ? userData.get(\"RegisterDate\").toString() : \"N/A\") + \"\\n\"\n    + \"📅 Valid Until: \" + (userData.containsKey(\"Validade\") ? userData.get(\"Validade\").toString() : \"N/A\") + \"\\n\"\n    + \"💬 Message: \" + (userData.containsKey(\"MessageString\") ? userData.get(\"MessageString\").toString() : \"(Empty)\")",
+    "imports": "",
+    "color": "#03A9F4",
+    "name": "opoiii_copy28",
+    "typeName": "",
+    "palette": "9",
+    "type": "s",
+    "spec": "subscription info"
+  },
+  {
+    "code": "userData.toString()",
+    "imports": "",
+    "color": "#03A9F4",
+    "name": "fuiu",
+    "typeName": "",
+    "palette": "9",
+    "type": "s",
+    "spec": "full response"
+  }
+]
